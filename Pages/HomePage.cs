@@ -12,6 +12,10 @@ public class HomePage : BasePage
     }
 
     public ILocator RoomCards => Page.Locator(".room-card");
+    private ILocator HeroHeading => Page.Locator("h1").First;
+    private ILocator NavBrand => Page.Locator("a.navbar-brand");
+    private ILocator NavLinks => Page.Locator("nav a.nav-link");
+    private ILocator CheckAvailabilityButton => Page.GetByRole(AriaRole.Button, new() { Name = "Check Availability", Exact = true });
     private ILocator ContactName => Page.Locator("#name");
     private ILocator ContactEmail => Page.Locator("#email");
     private ILocator ContactPhone => Page.Locator("#phone");
@@ -82,4 +86,36 @@ public class HomePage : BasePage
 
     public Task WaitForTextAsync(string text) =>
         Expect(Page.Locator("body")).ToContainTextAsync(text);
+
+    /// <summary>The hero heading, "Welcome to &lt;hotel name&gt;".</summary>
+    public async Task<string> HeroHeadingAsync() => (await HeroHeading.InnerTextAsync()).Trim();
+
+    /// <summary>The hotel name in the navigation bar brand link.</summary>
+    public async Task<string> BrandNameAsync() => (await NavBrand.TextContentAsync() ?? "").Trim();
+
+    /// <summary>Navigation bar link texts; read as text content so a collapsed menu still reports them.</summary>
+    public async Task<IReadOnlyList<string>> NavLinksAsync() =>
+        (await NavLinks.AllTextContentsAsync()).Select(t => t.Trim()).Where(t => t.Length > 0).ToList();
+
+    /// <summary>Clicks a navigation bar link by its text; forced because the menu may be collapsed.</summary>
+    public Task FollowNavLinkAsync(string text) =>
+        NavLinks.Filter(new() { HasTextString = text }).First.ClickAsync(new() { Force = true });
+
+    public async Task<string> CardTypeAsync(ILocator card) => (await card.Locator(".card-title").InnerTextAsync()).Trim();
+
+    public async Task<string> CardDescriptionAsync(ILocator card) => (await card.Locator("p.card-text").InnerTextAsync()).Trim();
+
+    public Task<int> CardFeatureCountAsync(ILocator card) => card.Locator(".badge").CountAsync();
+
+    /// <summary>The footer price text, e.g. "£100 per night".</summary>
+    public async Task<string> CardPriceAsync(ILocator card) =>
+        System.Text.RegularExpressions.Regex.Replace(await card.Locator(".card-footer .fw-bold").InnerTextAsync(), @"\s+", " ").Trim();
+
+    /// <summary>Re-queries the rooms for the dates in the availability form and waits for the list to render again.</summary>
+    public async Task<HomePage> CheckAvailabilityAsync()
+    {
+        await CheckAvailabilityButton.ClickAsync();
+        await RoomCards.First.WaitForAsync();
+        return this;
+    }
 }

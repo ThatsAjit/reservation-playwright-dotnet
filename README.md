@@ -24,7 +24,7 @@ Notes:
   with the clock), create rooms with a unique number, and never assume particular room names.
 - Admin Logout sends the administrator to the public front page, not back to the login form.
 
-## Features and scenarios (12)
+## Features and scenarios (18)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -40,6 +40,12 @@ Notes:
 | admin | Admin login with a wrong password stays on the login page |
 | admin | Creating a room adds it to the list |
 | admin | Logging out returns to the front page |
+| frontpage (`@frontpage`) | The page is branded with the hotel name |
+| frontpage | The navigation bar links to every section and the admin area |
+| frontpage | Every room card shows its type, description, features and a nightly price in pounds |
+| frontpage | The default availability search is a one-night stay from today |
+| frontpage | Checking availability for the default dates keeps every room bookable |
+| frontpage | The Admin link opens the admin login |
 
 ## Running
 
@@ -86,8 +92,8 @@ HotelTests.csproj
 appsettings.json
 reqnroll.json
 GlobalUsings.cs
-Features/                  rooms, booking, contact, admin
-Steps/                     GuestSteps, AdminSteps
+Features/                  rooms, booking, contact, admin, frontpage
+Steps/                     GuestSteps, AdminSteps, FrontPageSteps
 Support/Hooks.cs           browser per run, context per scenario, trace + screenshot on failure
 Support/ScenarioState.cs   state shared between steps (pages, stay dates, new room), table helpers
 Support/TestConfig.cs      settings with env overrides

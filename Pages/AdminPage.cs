@@ -30,6 +30,13 @@ public class AdminPage : BasePage
         return this;
     }
 
+    /// <summary>Waits for the login form after arriving at /admin through a link rather than OpenLoginAsync().</summary>
+    public async Task<AdminPage> WaitForLoginAsync()
+    {
+        await LoginButton.WaitForAsync();
+        return this;
+    }
+
     public Task<bool> IsLoginDisplayedAsync() => LoginButton.IsVisibleAsync();
 
     /// <summary>Submits the login form; the caller decides whether to expect the rooms page or the login page.</summary>
