@@ -24,7 +24,7 @@ Notes:
   with the clock), create rooms with a unique number, and never assume particular room names.
 - Admin Logout sends the administrator to the public front page, not back to the login form.
 
-## Features and scenarios (18)
+## Features and scenarios (24)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -46,6 +46,12 @@ Notes:
 | frontpage | The default availability search is a one-night stay from today |
 | frontpage | Checking availability for the default dates keeps every room bookable |
 | frontpage | The Admin link opens the admin login |
+| hotel-info (`@hotelinfo`) | The location section lists the hotel's contact details and directions |
+| hotel-info | The footer links to every section and the admin panel |
+| hotel-info | The front page shows the contact details set on the branding page |
+| hotel-info | The room form offers five room types |
+| hotel-info | The report calendar opens on the current month and moves a month at a time |
+| hotel-info | A message sent from the front page reaches the admin inbox |
 
 ## Running
 
