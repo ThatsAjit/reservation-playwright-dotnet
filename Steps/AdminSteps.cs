@@ -16,6 +16,7 @@ public sealed class AdminSteps
     }
 
     [Given("I open the admin login")]
+    [When("I open the admin login")]
     public async Task GivenIOpenTheAdminLogin()
     {
         _state.Admin = await new AdminPage(_state.Page).OpenLoginAsync();
