@@ -24,7 +24,7 @@ Notes:
   with the clock), create rooms with a unique number, and never assume particular room names.
 - Admin Logout sends the administrator to the public front page, not back to the login form.
 
-## Features and scenarios (24)
+## Features and scenarios (35)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -52,6 +52,17 @@ Notes:
 | hotel-info | The room form offers five room types |
 | hotel-info | The report calendar opens on the current month and moves a month at a time |
 | hotel-info | A message sent from the front page reaches the admin inbox |
+| validation (`@validation`) | A contact phone number that is too short is rejected |
+| validation | A contact phone number that is too long is rejected |
+| validation | A contact subject that is too short is rejected |
+| validation | A contact message that is too short is rejected |
+| validation | A contact e-mail that is not an address is rejected |
+| validation | A contact message without a name is rejected |
+| validation | A guest first name that is too short is rejected |
+| validation | A guest last name that is too short is rejected |
+| validation | A guest phone number that is too short is rejected |
+| validation | A guest e-mail that is not an address is rejected |
+| validation | A reservation without an e-mail and phone number is rejected |
 
 ## Running
 
